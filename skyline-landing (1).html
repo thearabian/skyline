@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Skyline Air Conditioning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#ffffff;
+  --surface:#f4f7fb;
+  --line:#dde5f0;
+  --text:#0d1a2e;
+  --muted:#5a7190;
+  --ice:#1a6fc4;
+  --frost:#3b8fe8;
+  --warm:#f47b20;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* ---- NAVBAR ---- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 40px;
+  background:transparent;
+  transition:background .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(255,255,255,.95);border-color:var(--line);backdrop-filter:blur(12px)}
+
+.nav-logo{
+  font-family:var(--serif);font-size:20px;font-weight:600;
+  letter-spacing:.08em;color:var(--text);text-decoration:none;
+}
+.nav-logo span{color:var(--warm)}
+
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:13px;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--text)}
+
+.lang-btn{
+  background:none;border:1px solid var(--line);color:var(--muted);
+  padding:6px 18px;font-family:var(--sans);font-size:12px;
+  letter-spacing:.12em;cursor:pointer;transition:all .25s;
+  text-transform:uppercase;
+}
+.lang-btn:hover{border-color:var(--warm);color:var(--warm)}
+
+/* ---- HERO ---- */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:end;
+  padding:0 40px 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(26,111,196,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(244,123,32,.05) 0%, transparent 70%);
+}
+
+/* Grid lines texture */
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:80px 80px;
+  opacity:.6;
+  mask-image:linear-gradient(to bottom, transparent 0%, black 20%, black 70%, transparent 100%);
+}
+
+.hero-left{
+  position:relative;z-index:1;
+  padding-bottom:10px;
+}
+
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ice);margin-bottom:28px;display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--ice)}
+
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(52px,7vw,88px);
+  font-weight:300;
+  line-height:1.0;
+  letter-spacing:-.01em;
+  margin-bottom:32px;
+}
+.hero-title em{
+  font-style:italic;color:var(--ice);
+  display:block;
+}
+
+.hero-desc{
+  font-size:15px;color:var(--muted);max-width:380px;
+  line-height:1.8;margin-bottom:44px;
+}
+
+.hero-cta{
+  display:flex;gap:16px;flex-wrap:wrap;
+}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--warm);color:#fff;
+  padding:14px 28px;font-size:13px;font-weight:500;
+  letter-spacing:.06em;text-decoration:none;
+  transition:all .25s;border:none;cursor:pointer;
+  font-family:var(--sans);
+}
+.btn-primary:hover{background:#e06a10}
+.btn-primary svg{width:16px;height:16px;transition:transform .25s}
+.btn-primary:hover svg{transform:translateX(4px)}
+
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);color:var(--muted);
+  padding:14px 28px;font-size:13px;letter-spacing:.06em;
+  text-decoration:none;transition:all .25s;background:none;cursor:pointer;
+  font-family:var(--sans);
+}
+.btn-outline:hover{border-color:var(--ice);color:var(--ice)}
+
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;justify-content:flex-end;align-items:flex-end;
+}
+
+.hero-image-frame{
+  position:relative;width:100%;max-width:480px;
+}
+
+.hero-image-frame img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
+  filter:grayscale(20%) contrast(1.05);
+}
+
+/* Decorative corner lines */
+.hero-image-frame::before,
+.hero-image-frame::after{
+  content:'';position:absolute;
+  width:40px;height:40px;
+}
+.hero-image-frame::before{
+  top:-12px;left:-12px;
+  border-top:1px solid var(--ice);
+  border-left:1px solid var(--ice);
+}
+.hero-image-frame::after{
+  bottom:-12px;right:-12px;
+  border-bottom:1px solid var(--warm);
+  border-right:1px solid var(--warm);
+}
+
+.hero-image-tag{
+  position:absolute;bottom:20px;left:-20px;
+  background:var(--bg);border:1px solid var(--line);
+  padding:14px 18px;
+  box-shadow:0 4px 24px rgba(26,111,196,.08);
+}
+.hero-image-tag p{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.hero-image-tag strong{font-size:15px;font-weight:400;color:var(--text)}
+
+.hero-stats{
+  position:absolute;bottom:80px;left:40px;
+  display:flex;gap:48px;z-index:2;
+}
+.stat-item{border-left:1px solid var(--line);padding-left:20px}
+.stat-num{font-family:var(--serif);font-size:40px;font-weight:300;color:var(--warm);line-height:1}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* ---- MARQUEE ---- */
+.marquee-strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+  overflow:hidden;
+  background:var(--ice);
+}
+.marquee-inner{
+  display:flex;gap:60px;white-space:nowrap;
+  animation:marquee 18s linear infinite;
+}
+.marquee-item{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);display:flex;align-items:center;gap:16px;
+}
+.marquee-item::before{content:'◆';color:var(--warm);font-size:8px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ---- SERVICES ---- */
+.section{padding:120px 40px;position:relative}
+.section-label{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ice);margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1px;background:var(--ice)}
+
+.section-title{
+  font-family:var(--serif);font-size:clamp(36px,5vw,58px);
+  font-weight:300;line-height:1.1;margin-bottom:60px;
+}
+
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.service-card{
+  background:var(--bg);padding:40px 32px;
+  transition:background .3s;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--warm);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.service-card:hover{background:var(--surface)}
+.service-card:hover::before{transform:scaleX(1)}
+
+.service-num{
+  font-family:var(--serif);font-size:48px;font-weight:300;
+  color:#c5d8ef;line-height:1;margin-bottom:24px;
+}
+.service-name{
+  font-size:18px;font-weight:400;margin-bottom:12px;
+}
+.service-desc{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* ---- PORTFOLIO ---- */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:7fr 5fr;
+  grid-template-rows:auto auto;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.portfolio-item{position:relative;overflow:hidden;background:var(--surface)}
+.portfolio-item:first-child{grid-row:1/3}
+
+.portfolio-item video,
+.portfolio-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  filter:grayscale(15%);
+}
+.portfolio-item:hover video,
+.portfolio-item:hover img{transform:scale(1.03)}
+
+.portfolio-item:first-child{min-height:520px}
+.portfolio-item:not(:first-child){min-height:240px}
+
+.portfolio-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(13,26,46,.85) 0%, transparent 50%);
+  display:flex;align-items:flex-end;padding:24px;
+  opacity:0;transition:opacity .35s;
+}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-caption{font-size:13px;color:var(--frost);letter-spacing:.05em}
+
+.mute-btn{
+  position:absolute;top:14px;right:14px;z-index:5;
+  background:rgba(255,255,255,.85);border:1px solid rgba(26,111,196,.25);
+  color:var(--text);padding:5px 12px;font-size:11px;
+  letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(8px);
+  font-family:var(--sans);transition:all .2s;text-transform:uppercase;
+}
+.mute-btn:hover{background:rgba(26,111,196,.12);border-color:var(--ice)}
+
+/* ---- ABOUT STRIP ---- */
+.about-strip{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  padding:100px 40px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.about-text .section-label{margin-bottom:16px}
+.about-title{
+  font-family:var(--serif);font-size:clamp(30px,4vw,48px);
+  font-weight:300;line-height:1.2;margin-bottom:24px;
+}
+.about-body{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:32px}
+.about-highlights{list-style:none;display:flex;flex-direction:column;gap:12px}
+.about-highlights li{
+  display:flex;align-items:center;gap:14px;
+  font-size:14px;color:var(--muted);
+}
+.about-highlights li::before{
+  content:'';width:6px;height:6px;background:var(--warm);
+  flex-shrink:0;transform:rotate(45deg);
+}
+
+.about-visual{position:relative}
+.about-img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  filter:grayscale(20%);
+}
+.about-quote{
+  position:absolute;bottom:-1px;left:0;right:0;
+  background:var(--bg);border-top:2px solid var(--warm);
+  padding:24px;
+}
+.about-quote blockquote{
+  font-family:var(--serif);font-size:18px;font-weight:300;
+  font-style:italic;color:var(--ice);line-height:1.5;
+  margin-bottom:8px;
+}
+.about-quote cite{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+
+/* ---- CONTACT ---- */
+.contact-section{padding:120px 40px;max-width:1100px;margin:auto}
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  margin-top:60px;
+}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+
+.contact-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.contact-item:last-child{border-bottom:none}
+
+.contact-icon{
+  width:42px;height:42px;flex-shrink:0;
+  border:1px solid var(--line);background:rgba(26,111,196,.06);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ice);
+}
+.contact-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+.contact-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.contact-value{font-size:17px;font-weight:400}
+.contact-value a{color:var(--text);text-decoration:none;transition:color .2s}
+.contact-value a:hover{color:var(--ice)}
+
+.contact-map{
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.map-header{
+  padding:20px 24px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.map-header span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.location-pill{
+  background:rgba(26,111,196,.1);border:1px solid rgba(26,111,196,.3);
+  color:var(--ice);font-size:11px;padding:4px 12px;letter-spacing:.08em;
+}
+.map-body{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:60px 40px;text-align:center;
+  background:
+    repeating-linear-gradient(0deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(90deg, var(--line) 0px, var(--line) 1px, transparent 1px, transparent 60px);
+}
+.location-pin{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pin-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(26,111,196,.1);border:1px solid var(--ice);
+  display:flex;align-items:center;justify-content:center;
+}
+.pin-circle svg{width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:1.5}
+.pin-name{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--text)}
+.pin-sub{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---- FOOTER ---- */
+footer{
+  border-top:1px solid var(--line);
+  padding:32px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-brand{font-family:var(--serif);font-size:16px;font-weight:400}
+.footer-brand span{color:var(--warm)}
+.footer-copy{font-size:12px;color:var(--muted);letter-spacing:.05em}
+
+/* ---- SCROLL FADE ---- */
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;min-height:auto}
+  .hero-right{display:none}
+  .hero-stats{position:static;margin-top:48px;flex-wrap:wrap;gap:32px}
+  .section{padding:80px 24px}
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .portfolio-item:first-child{grid-row:auto}
+  .about-strip{grid-template-columns:1fr;gap:40px;padding:80px 24px}
+  .about-visual{display:none}
+  .contact-layout{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:24px}
+}
+
+/* ---- RTL ---- */
+[dir="rtl"] .hero-eyebrow::before,
+[dir="rtl"] .section-label::before{margin-left:0;margin-right:0;order:1}
+[dir="rtl"] .hero-stats{left:auto;right:40px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">Sky<span>line</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+    <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+    <li><a href="#portfolio" data-en="Portfolio" data-ar="الأعمال">Portfolio</a></li>
+    <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+  </ul>
+  <button class="lang-btn" id="langToggle">AR</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow" data-en="Air Conditioning Specialists" data-ar="متخصصون في التكييف">Air Conditioning Specialists</div>
+    <h1 class="hero-title">
+      <span data-en="Cool comfort" data-ar="راحة">Cool comfort</span>
+      <em data-en="delivered with precision." data-ar="بدقة واحترافية.">delivered with precision.</em>
+    </h1>
+    <p class="hero-desc" data-en="Professional supply and installation of air conditioning systems for homes and businesses across Az Zarqa." data-ar="توريد وتركيب احترافي لأنظمة التكييف للمنازل والشركات في الزرقاء.">
+      Professional supply and installation of air conditioning systems for homes and businesses across Az Zarqa.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary" data-en="Get a Quote" data-ar="احصل على عرض سعر">
+        Get a Quote
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="#portfolio" class="btn-outline" data-en="View Work" data-ar="شاهد الأعمال">View Work</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label" data-en="Years active" data-ar="سنوات خبرة">Years active</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label" data-en="Installations" data-ar="وحدة مركبة">Installations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-label" data-en="Response time" data-ar="وقت الاستجابة">Response time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-frame">
+      <!-- Replace src with actual image -->
+      <img src="skyline 1" alt="Skyline installation" onerror="this.style.background='#141817';this.style.aspectRatio='4/5';this.removeAttribute('src')"/>
+      <div class="hero-image-tag">
+        <p data-en="Currently serving" data-ar="نخدم حالياً">Currently serving</p>
+        <strong data-en="Az Zarqa · Tala' Al Bareed" data-ar="الزرقاء · طلوع البريد">Az Zarqa · Tala' Al Bareed</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item" data-en="Supply & Installation" data-ar="التوريد والتركيب">Supply & Installation</span>
+    <span class="marquee-item" data-en="Maintenance & Repair" data-ar="الصيانة والإصلاح">Maintenance & Repair</span>
+    <span class="marquee-item" data-en="All Major Brands" data-ar="جميع الماركات الكبرى">All Major Brands</span>
+    <span class="marquee-item" data-en="Residential & Commercial" data-ar="سكني وتجاري">Residential & Commercial</span>
+    <span class="marquee-item" data-en="Available Today" data-ar="متاح اليوم">Available Today</span>
+    <span class="marquee-item" data-en="Supply & Installation" data-ar="التوريد والتركيب">Supply & Installation</span>
+    <span class="marquee-item" data-en="Maintenance & Repair" data-ar="الصيانة والإصلاح">Maintenance & Repair</span>
+    <span class="marquee-item" data-en="All Major Brands" data-ar="جميع الماركات الكبرى">All Major Brands</span>
+    <span class="marquee-item" data-en="Residential & Commercial" data-ar="سكني وتجاري">Residential & Commercial</span>
+    <span class="marquee-item" data-en="Available Today" data-ar="متاح اليوم">Available Today</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="section-label" data-en="What we do" data-ar="ما نقدمه">What we do</div>
+  <h2 class="section-title fade-in" data-en="Every service you need,<br>done right." data-ar="كل خدمة تحتاجها،<br>بالطريقة الصحيحة.">Every service you need,<br>done right.</h2>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-num">01</div>
+      <div class="service-name" data-en="Installation" data-ar="التركيب">Installation</div>
+      <p class="service-desc" data-en="Full installation of split units, central systems, and multi-zone setups for residential and commercial spaces." data-ar="تركيب شامل لوحدات السبليت وأنظمة التكييف المركزية لأي مساحة سكنية أو تجارية.">Full installation of split units, central systems, and multi-zone setups for residential and commercial spaces.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">02</div>
+      <div class="service-name" data-en="Maintenance" data-ar="الصيانة">Maintenance</div>
+      <p class="service-desc" data-en="Scheduled cleaning, filter replacement, and full system checks to keep your units running at peak efficiency." data-ar="تنظيف دوري واستبدال فلاتر وفحص كامل للنظام لضمان الكفاءة المثلى.">Scheduled cleaning, filter replacement, and full system checks to keep your units running at peak efficiency.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">03</div>
+      <div class="service-name" data-en="Supply & Sales" data-ar="التوريد والبيع">Supply & Sales</div>
+      <p class="service-desc" data-en="We source and supply all major AC brands, helping you choose the right unit for your space and budget." data-ar="نوفر جميع الماركات الكبرى ونساعدك في اختيار الوحدة المناسبة لمساحتك وميزانيتك.">We source and supply all major AC brands, helping you choose the right unit for your space and budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section" style="padding-top:0">
+  <div class="section-label" data-en="Recent work" data-ar="أحدث الأعمال">Recent work</div>
+  <h2 class="section-title fade-in" data-en="Installations that<br>speak for themselves." data-ar="تركيبات تتحدث<br>عن نفسها.">Installations that<br>speak for themselves.</h2>
+
+  <div class="portfolio-grid fade-in">
+    <div class="portfolio-item">
+      <video src="video1.mp4" autoplay muted loop playsinline></video>
+      <div class="portfolio-overlay">
+        <span class="portfolio-caption" data-en="Residential Installation · 2024" data-ar="تركيب سكني · 2024">Residential Installation · 2024</span>
+      </div>
+      <button class="mute-btn" onclick="toggleMute(this)" data-en="Unmute" data-ar="رفع الصوت">Unmute</button>
+    </div>
+    <div class="portfolio-item">
+      <video src="video2.mp4" autoplay muted loop playsinline></video>
+      <div class="portfolio-overlay">
+        <span class="portfolio-caption" data-en="Commercial Unit · 2024" data-ar="وحدة تجارية · 2024">Commercial Unit · 2024</span>
+      </div>
+      <button class="mute-btn" onclick="toggleMute(this)" data-en="Unmute" data-ar="رفع الصوت">Unmute</button>
+    </div>
+    <div class="portfolio-item">
+      <video src="video3.mp4" autoplay muted loop playsinline></video>
+      <div class="portfolio-overlay">
+        <span class="portfolio-caption" data-en="Multi-zone System · 2024" data-ar="نظام متعدد المناطق · 2024">Multi-zone System · 2024</span>
+      </div>
+      <button class="mute-btn" onclick="toggleMute(this)" data-en="Unmute" data-ar="رفع الصوت">Unmute</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div class="about-text fade-in">
+    <div class="section-label" data-en="Our approach" data-ar="نهجنا">Our approach</div>
+    <h2 class="about-title" data-en="Built on trust,<br>backed by expertise." data-ar="مبني على الثقة،<br>مدعوم بالخبرة.">Built on trust,<br>backed by expertise.</h2>
+    <p class="about-body" data-en="Skyline has been serving homes and businesses in Az Zarqa for years. Every installation is treated with the same care — correct sizing, clean wiring, and a system that runs quietly and efficiently from day one." data-ar="تخدم سكاي لاين المنازل والشركات في الزرقاء منذ سنوات. كل تركيب يُعامل بنفس الاهتمام — قياس صحيح، توصيلات نظيفة، ونظام يعمل بهدوء وكفاءة من اليوم الأول.">
+      Skyline has been serving homes and businesses in Az Zarqa for years. Every installation is treated with the same care — correct sizing, clean wiring, and a system that runs quietly and efficiently from day one.
+    </p>
+    <ul class="about-highlights">
+      <li data-en="Certified installation technicians" data-ar="فنيون معتمدون">Certified installation technicians</li>
+      <li data-en="All brands — Carrier, LG, Samsung, Gree & more" data-ar="جميع الماركات — كارير، LG، سامسونج، جري وغيرها">All brands — Carrier, LG, Samsung, Gree & more</li>
+      <li data-en="Post-installation support included" data-ar="دعم ما بعد التركيب مشمول">Post-installation support included</li>
+      <li data-en="Available same-day in Zarqa governorate" data-ar="متاح في نفس اليوم في محافظة الزرقاء">Available same-day in Zarqa governorate</li>
+    </ul>
+  </div>
+  <div class="about-visual">
+    <img src="skyline 1" alt="Team at work" class="about-img" onerror="this.style.background='#141817';this.removeAttribute('src')"/>
+    <div class="about-quote">
+      <blockquote data-en='"The right system, installed the right way."' data-ar='"النظام الصحيح، مُركَّب بالطريقة الصحيحة."'>"The right system, installed the right way."</blockquote>
+      <cite data-en="Skyline Air Conditioning, Az Zarqa" data-ar="سكاي لاين للتكييف، الزرقاء">Skyline Air Conditioning, Az Zarqa</cite>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label" data-en="Get in touch" data-ar="تواصل معنا">Get in touch</div>
+  <h2 class="section-title fade-in" data-en="Ready to start?<br>Let's talk." data-ar="مستعد للبدء؟<br>تحدث معنا.">Ready to start?<br>Let's talk.</h2>
+
+  <div class="contact-layout">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h3.6a1 1 0 0 1 .92.62l1.6 3.8a1 1 0 0 1-.27 1.13L9.5 9.91A16 16 0 0 0 14.09 14.5l1.36-1.36a1 1 0 0 1 1.13-.27l3.8 1.6a1 1 0 0 1 .62.92V19a2 2 0 0 1-2 2C9.16 21 3 14.84 3 7V5z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label" data-en="Phone" data-ar="الهاتف">Phone</p>
+          <p class="contact-value"><a href="tel:0781650003">0781 650 003</a></p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.5 3A3.5 3.5 0 0 1 21 6.5c0 4.9-5.1 9.2-9 11.5C8.1 15.7 3 11.4 3 6.5A3.5 3.5 0 0 1 6.5 3c1 0 1.9.4 2.6 1.1L12 7.2l2.9-3.1A3.5 3.5 0 0 1 17.5 3z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label" data-en="WhatsApp" data-ar="واتساب">WhatsApp</p>
+          <p class="contact-value"><a href="https://wa.me/0789006077" target="_blank">0789 006 077</a></p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label" data-en="Location" data-ar="الموقع">Location</p>
+          <p class="contact-value" data-ar="الزرقاء-طلوع البريد" data-ar="الزرقاء — طلوع البريد">Az Zarqa — Tala' Al Bareed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-map fade-in">
+      <div class="map-header">
+        <span data-en="Service Area" data-ar="منطقة الخدمة">Service Area</span>
+        <span class="location-pill" data-en="Az Zarqa, Jordan" data-ar="الزرقاء، الأردن">Az Zarqa, Jordan</span>
+      </div>
+      <div class="map-body">
+        <div class="location-pin">
+          <div class="pin-circle">
+            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+          <p class="pin-name" data-en="Tala' Al Bareed" data-ar="طلوع البريد">Tala' Al Bareed</p>
+          <p class="pin-sub" data-en="Az Zarqa Governorate" data-ar="محافظة الزرقاء">Az Zarqa Governorate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Sky<span>line</span> Air Conditioning</div>
+  <p class="footer-copy" data-en="© 2025 Skyline · Az Zarqa, Jordan" data-ar="© 2025 سكاي لاين · الزرقاء، الأردن">© 2025 Skyline · Az Zarqa, Jordan</p>
+</footer>
+
+<script>
+/* Navbar scroll */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* Scroll fade */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+/* Mute toggle */
+function toggleMute(btn){
+  const v = btn.previousElementSibling?.previousElementSibling || btn.closest('.portfolio-item').querySelector('video');
+  const vid = btn.previousElementSibling?.tagName === 'VIDEO' ? btn.previousElementSibling : btn.closest('.portfolio-item').querySelector('video');
+  vid.muted = !vid.muted;
+  const isAr = document.documentElement.lang === 'ar';
+  btn.textContent = vid.muted ? (isAr ? 'رفع الصوت' : 'Unmute') : (isAr ? 'كتم الصوت' : 'Mute');
+}
+
+/* Language */
+const langBtn = document.getElementById('langToggle');
+function applyLang(lng){
+  document.querySelectorAll('[data-'+lng+']').forEach(el=>{
+    el.textContent = el.getAttribute('data-'+lng);
+  });
+  document.body.style.direction = lng==='ar'?'rtl':'ltr';
+  document.documentElement.lang = lng;
+}
+
+langBtn.addEventListener('click',()=>{
+  const isEn = document.documentElement.lang!=='ar';
+  const next = isEn?'ar':'en';
+  applyLang(next);
+  langBtn.textContent = isEn?'EN':'AR';
+  localStorage.setItem('lang',next);
+});
+
+const saved = localStorage.getItem('lang');
+if(saved&&saved!=='en'){ applyLang(saved); langBtn.textContent='EN'; }
+</script>
+
+</body>
+</html>
